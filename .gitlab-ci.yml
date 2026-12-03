@@ -28,6 +28,7 @@ default:
   image: "${NODE_TEST_TOOLS_IMAGE}"
   tags:
     - public-runner-docker
+    - $RUNNER_TRUST
 
 .pnpm_based_job:
   rules:
@@ -93,6 +94,7 @@ build:
     paths: [ public ]
   tags: # has to be a single runner or cache should be shared between multiple runners
     - data-cache-storage
+    - $RUNNER_TRUST
 
 pages:
   extends: .deployment_base
