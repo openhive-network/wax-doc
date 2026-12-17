@@ -21,9 +21,23 @@ pnpm add @hiveio/wax
 
 > You can also use other package managers, such as: [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-version-manager-to-install-nodejs-and-npm) or [`yarn`](https://yarnpkg.com/getting-started/install)
 
+!!!secondary Requirements
+Wax 2.1.0 requires Node.js 24 or newer when used outside of a browser.
+!!!
+
 +++ Python
 
-TBA
+[!ref target="_blank" text="View **WAX** package on PyPI 🡭"](https://pypi.org/project/hiveio-wax/)
+
+```bash
+pip install hiveio-wax
+```
+
+> The package is imported as `wax` in code, e.g.: `from wax import create_hive_chain`
+
+!!!secondary Requirements
+Wax 2.1.0 requires Python 3.12 or newer. Prebuilt wheels are published for CPython 3.12 and 3.14 on Linux (x86_64).
+!!!
 
 +++ Rust
 
@@ -36,6 +50,10 @@ cargo add hiveio-wax
 > The crate is imported as `wax` in code, e.g.: `use wax::prelude::*;`
 
 +++
+
+!!!primary Upgrading
+Coming from Wax 2.0.x? See [Upgrading from 2.0.x](./upgrading) for the list of breaking changes.
+!!!
 
 ## Implementation details
 
