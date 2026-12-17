@@ -46,6 +46,10 @@ Using a brain key, you can regenerate the same key pairs whenever needed, provid
 
 +++ JavaScript
 
+!!!secondary Asynchronous since 2.1.0
+`suggestBrainKey` returns a `Promise` - remember to `await` it. The word list is no longer a part of the WASM file, it is imported from a separate file on the first call, so your bundler has to emit that lazily imported chunk. A failure to load it is reported as `WaxError`.
+!!!
+
 :::code source="../../static/snippets/src/typescript/key-generation/generate-key/suggest-brain-key.ts" language="typescript" title="Test it yourself: [src/typescript/key-generation/generate-key/suggest-brain-key.ts](https://stackblitz.com/github/openhive-network/wax-doc-snippets?file=src%2Ftypescript%2Fkey-generation%2Fgenerate-key%2Fsuggest-brain-key.ts&startScript=test-key-generation-suggest-brain-key)" :::
 
 +++ Python

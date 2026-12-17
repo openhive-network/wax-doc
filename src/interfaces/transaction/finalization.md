@@ -254,6 +254,10 @@ If you want to sign the transaction after creating it, using our `ITransaction` 
 Imported key and the one you want to use for signing must be the same!
 !!!
 
+!!!warning Removed in 2.1.0 (JavaScript)
+`ITransaction.sign(wallet, publicKey)` has been removed from the TypeScript library. Sign with a [signer](../signers) (`await signer.signTransaction(tx)`), or sign the digest yourself and add the signature: `tx.addSignature(await wallet.signDigest(publicKey, tx.sigDigest))`. The Python `tx.sign(wallet, public_key)` and Rust `tx.sign(&provider, &public_key)` methods are unchanged.
+!!!
+
 ### Conversions
 
 At the end you can also just convert your transaction into the Hive API-form JSON:

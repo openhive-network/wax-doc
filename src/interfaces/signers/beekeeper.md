@@ -20,7 +20,7 @@ pnpm add @hiveio/wax-signers-beekeeper
 +++ Python
 
 ```bash
-pip install beekeepy --index-url https://gitlab.syncad.com/api/v4/projects/434/packages/pypi/simple
+pip install hiveio-beekeepy
 ```
 
 +++ Rust
@@ -45,7 +45,10 @@ import BeekeeperProvider from "@hiveio/wax-signers-beekeeper";
 
 const chain = await createHiveChain();
 
-const provider = BeekeeperProvider.for(myWallet, "myaccount", "active", chain);
+// `myWallet` is an unlocked Beekeeper wallet holding the active key of "myaccount".
+// The public key is found on chain by the account name and the role, so this form is asynchronous.
+// When you already know the public key, use: BeekeeperProvider.for(chain, myWallet, publicKey)
+const provider = await BeekeeperProvider.for(chain, myWallet, "myaccount", "active");
 
 // Create a transaction using the Wax Hive chain instance
 const tx = await chain.createTransaction();

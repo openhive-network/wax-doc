@@ -51,6 +51,10 @@ The signer's `encryptData` and `decryptData` methods allow for straightforward e
 A second public key is passed to the encryption method in this example for later use during decryption - matching public key to the private key in the wallet.
 !!!
 
+!!!secondary Explicit nonce
+Since Wax 2.1.0 `encryptData` takes an optional third argument: `encryptData(buffer, recipient, nonce?)`. The Beekeeper signer uses the given nonce (a random one is generated when it is omitted); the Keychain, MetaMask and PeakVault signers ignore it.
+!!!
+
 !!!danger Using private keys
 The public key you are providing to the signer's `encryptData`/`decryptData` methods should correspond to private keys that are available in your signer instance. If the requested private key for the given public key is not found in the signer, an exception will be thrown.
 !!!

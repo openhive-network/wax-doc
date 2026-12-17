@@ -33,7 +33,8 @@ import MetaMaskProvider from "@hiveio/wax-signers-metamask";
 
 const chain = await createHiveChain();
 
-const provider = MetaMaskProvider.for(0);
+// The first argument is the account index, the second one is the role of the key used for signing
+const provider = await MetaMaskProvider.for(0, "active");
 
 // Create a transaction using the Wax Hive chain instance
 const tx = await chain.createTransaction();

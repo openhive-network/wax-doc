@@ -38,6 +38,10 @@ BlockHeaderResponse(header=BlockHeader(previous='0000007a514fd4034a39ff8bb422576
 
 ===
 
+!!!secondary Response types
+Since Wax 2.1.0 responses of a custom API are built from plain JSON data without validation, so the response type has to be a `dataclass` (also nested, or inside lists, dictionaries and unions) or a builtin type. Other model types, e.g. `msgspec.Struct`, are rejected with `UnsupportedTypeError` of `hiveio_api`.
+!!!
+
 +++ Rust
 
 :::code source="../../static/snippets/src/rust/api/extend_api/interface_extend.rs" language="rust" title="Test it yourself on github codespace: [src/rust/api/extend_api/interface_extend.rs](https://github.com/codespaces/new?repo=openhive-network/wax-doc-snippets&ref=main&file=workspaces/wax-doc-snippets/src/rust/api/extend_api/interface_extend.rs)" :::
